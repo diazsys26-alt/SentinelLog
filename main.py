@@ -1,5 +1,5 @@
 import argparse
-from sentinel import dashboard, db, detector, parser, reports
+from sentinel import db, detector, parser, reports, webapp
 
 def alertas(c):
     abiertas = db.incidentes(c, "abierto")
@@ -35,7 +35,7 @@ def main():
 
     if args.cmd == "panel":
         try:
-            return dashboard.servir(args.db, args.puerto)
+            return webapp.servir(args.db, args.puerto)
         except (OSError, OverflowError):
             raise SystemExit(f"No se pudo abrir el puerto {args.puerto}, prueba con --puerto")
     c = db.conectar(args.db)

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d17"><title>SentinelLog · SOC</title>
+  <link rel="stylesheet" href="/fallback.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-symbol">⌁</span><div><b>SENTINEL<span>LOG</span></b><small>AUTH SECURITY PLATFORM</small></div></div>
+    <div class="status"><i></i> MOTOR LOCAL <b>OPERATIVO</b></div>
+    <div class="nav-label">ESPACIO DE TRABAJO</div>
+    <nav><a class="active" href="#overview">◈ <span>Resumen del SOC</span></a><a href="#analytics">⌁ <span>Analítica</span></a><a href="#incidents">⚑ <span>Incidentes</span></a><a href="#reports">▤ <span>Reportes</span></a></nav>
+    <div class="sidebar-foot"><b>◈ Procesamiento local</b><p>Los registros permanecen en tu equipo. No se envían a servicios externos.</p><small>SENTINELLOG / 2.0</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="wordmark">SENTINEL<span>LOG</span></div><div class="tagline">SECURITY OPERATIONS CENTER <i>·</i> AUTHENTICATION INTELLIGENCE</div></div><div class="top-actions"><span class="sync"><i></i> SQLITE SYNC</span><button id="refresh" class="button secondary">⟳ Actualizar</button></div></header>
+    <div id="alert" class="alert" hidden></div>
+    <section id="overview" class="section"><div class="section-head"><div><small>OVERVIEW / CENTRO DE OPERACIONES</small><h1>Estado de seguridad<span>.</span></h1><p>Métricas reales de eventos e incidentes guardados en SQLite.</p></div><div class="updated"><small>ÚLTIMA ACTUALIZACIÓN</small><b id="updated">—</b><span>Auto-refresh · 15 s</span></div></div><div id="metrics" class="metrics"></div></section>
+    <section id="analytics" class="section"><div class="section-head"><div><small>TELEMETRÍA / TENDENCIAS</small><h2>Actividad y patrones</h2><p>Explora picos de autenticación y compara la actividad registrada.</p></div><label class="period">VENTANA <select id="period"><option value="7d">7 días</option><option value="30d">30 días</option></select></label></div>
+      <div class="analytics"><article class="panel wide"><div class="panel-head"><div><h3>Intentos fallidos por hora</h3><p>Tramo de 12 horas del último registro importado</p></div><span class="chip">INTERACTIVO</span></div><div class="ribbon-reading"><div><small id="ribbon-label">INTENTOS FALLIDOS</small><strong id="ribbon-value">0 <em>eventos</em></strong></div><span id="ribbon-delta">Explora la gráfica</span></div><div id="ribbon" class="ribbon"></div><div class="chart-help">Arrastra sobre la gráfica o usa ← → para explorar los valores.</div></article>
+      <article class="panel"><div class="panel-head"><div><h3>Volumen de eventos</h3><p>Fallos frente a accesos correctos</p></div><span class="legend"><i></i> Total <i class="fail"></i> Fallos</span></div><div id="daily" class="daily"></div><div class="footline">Tendencia calculada desde los eventos importados</div></article></div>
+      <div class="split"><article class="panel"><div class="panel-head"><div><h3>Incidentes por severidad</h3><p>Distribución de detecciones persistidas</p></div></div><div id="severity" class="severity"></div><div id="composition" class="composition"></div></article><article class="panel"><div class="panel-head"><div><h3>Orígenes con más fallos</h3><p>IPs ordenadas por intentos fallidos</p></div><span class="chip muted-chip">TOP 6</span></div><div id="ips" class="ips"></div></article></div>
+    </section>
+    <section id="incidents" class="section"><div class="section-head"><div><small>CASE MANAGEMENT / RESPUESTA</small><h2>Gestión de incidentes</h2><p>Abre una detección para consultar evidencia y actualizar su estado.</p></div><div class="count" id="count">0 <small>resultados</small></div></div>
+      <article class="panel table-panel"><div class="toolbar"><div class="filters"><select id="state"><option value="">Todos los estados</option><option value="abierto">Abierto</option><option value="investigando">Investigando</option><option value="resuelto">Resuelto</option><option value="falso_positivo">Falso positivo</option></select><select id="severity-filter"><option value="">Todas las severidades</option><option value="critica">Crítica</option><option value="alta">Alta</option><option value="media">Media</option></select></div><label class="search">⌕ <input id="query" placeholder="Buscar IP, tipo o usuario…"><kbd>/</kbd></label></div>
+      <div class="table-wrap"><table><thead><tr><th>SEVERIDAD</th><th>DETECCIÓN</th><th>IP / EVIDENCIA</th><th>FECHA</th><th>SEGUIMIENTO</th><th></th></tr></thead><tbody id="incidents-body"></tbody></table></div><div class="footline">Base local · SQLite <span>Los cambios se guardan directamente en la base de datos.</span></div></article>
+    </section>
+    <section id="reports" class="section"><div class="section-head"><div><small>AUDITORÍA / EXPORTACIÓN</small><h2>Centro de reportes</h2><p>Autoriza la descarga del paquete de evidencias.</p></div></div><div class="report-grid"><article class="panel report-info"><div class="file-art">▤</div><h3>Paquete de evidencias</h3><p>El ZIP incluye incidentes.csv, eventos.csv e informe.md, generados con los datos actuales de SQLite.</p><div class="files"><span>CSV · Incidentes</span><span>CSV · Eventos</span><span>MD · Informe</span></div><button id="export" class="button primary" hidden>↓ Descargar reportes</button></article>
+      <article class="panel gate"><div class="panel-head"><div><small>AGENT GATE / ACCESS CONTROL</small><h3>Permiso de exportación</h3></div><span class="chip">LOCAL</span></div><div class="gate-card"><div class="gate-head"><div class="folder">▣</div><div><b id="gate-title">¿Autorizar exportación?</b><p id="gate-description">El módulo de reportes solicita permiso para preparar el paquete de evidencias.</p></div></div><div id="gate-controls"><div class="scopes"><button data-scope="once" class="selected">◷ Solo una vez</button><button data-scope="session">◉ Esta sesión</button></div><div class="gate-actions"><button id="deny" class="button secondary">Denegar</button><button id="allow" class="button primary">Autorizar</button></div></div><button id="undo" class="button secondary" hidden>↶ Revocar decisión</button></div><p class="gate-note">Este control gobierna el flujo de exportación local; no representa un agente remoto ni sustituye la autenticación del sistema operativo.</p></article></div></section>
+    <footer>© SENTINELLOG · LOCAL AUTHENTICATION MONITOR <span>El refresco de la interfaz no es monitorización de logs en tiempo real.</span></footer>
+  </main>
+  <div id="drawer" class="drawer-backdrop" hidden><aside class="drawer"><div class="drawer-head"><div><small>INCIDENTE / EVIDENCIA</small><h2 id="detail-title">Incidente</h2></div><button id="close-detail">×</button></div><div id="detail-body"></div></aside></div>
+  <script src="/fallback.js" defer></script>
+</body></html>
