@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.db
+reportes/
+*.log
+!tests/auth_prueba.log
+.venv/
+venv/
+.DS_Store
+*.pyo
+*.sqlite
+*.sqlite3
+.env
+.env.*
+Thumbs.db
